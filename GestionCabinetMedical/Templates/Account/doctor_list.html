@@ -7,5 +7,28 @@
     </head>
     <body>
        {{ doctors }}
+       <h1>doctor list</h1>
+       <table border="1">
+            <thead>
+                <tr>
+                    <th>License Number</th>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Phone</th>
+                    <th>View Details</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for doctor in doctors %}
+                <tr>
+                    <td>{{ doctor.license_number }}</td>
+                    <td>{{ doctor.first_name }}</td>
+                    <td>{{ doctor.last_name }}</td>
+                    <td>{{ doctor.phone }}</td>
+                    <td><a href="{% url 'accountapp_doctorDetails' doctor.id %}">View Details</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
     </body>
 </html>

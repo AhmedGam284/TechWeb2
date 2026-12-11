@@ -19,7 +19,7 @@ class Appointment(models.Model):
     created_at=models.DateTimeField(auto_now_add=True)
     updated_at=models.DateTimeField(auto_now=True)
     doctor=models.ForeignKey(Doctor,related_name="Appointments",on_delete=models.CASCADE)
-    patient=models.ForeignKey(Patient,related_name="Appointments",on_delete=models.CASCADE)
+    patient=models.ForeignKey(Patient,related_name="appointments",on_delete=models.CASCADE)
     appointment_date=models.DateTimeField(blank=False)
 
     def clean(self):
